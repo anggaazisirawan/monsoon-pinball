@@ -112,11 +112,14 @@ export function buildTable() {
     { x: 52, y: 466, w: 26, h: 34, letter: 'A', down: false },
     { x: 52, y: 516, w: 26, h: 34, letter: 'I', down: false },
   ];
+  // The RAIN rollovers sit just above the bumper cluster, in the path of
+  // balls kicked up by the bumpers — the old row under the arch crown never
+  // saw the ball (the arch dumps it down the sides, not through the middle).
   const lanes = [
-    { x: 150, y: 196, r: 13, letter: 'R', lit: false, armed: true },
-    { x: 210, y: 196, r: 13, letter: 'A', lit: false, armed: true },
-    { x: 270, y: 196, r: 13, letter: 'I', lit: false, armed: true },
-    { x: 330, y: 196, r: 13, letter: 'N', lit: false, armed: true },
+    { x: 130, y: 248, r: 16, letter: 'R', lit: false, armed: true },
+    { x: 200, y: 248, r: 16, letter: 'A', lit: false, armed: true },
+    { x: 270, y: 248, r: 16, letter: 'I', lit: false, armed: true },
+    { x: 340, y: 248, r: 16, letter: 'N', lit: false, armed: true },
   ];
   const orbit = { x: 240, y: 104, r: 12, armed: true };
   const spinner = { x: 240, y: 451, len: 50, angle: 0, spin: 0, cooldown: 0, prevX: null };
