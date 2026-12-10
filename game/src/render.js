@@ -149,16 +149,15 @@ function drawTargets(ctx, table) {
       ctx.fillStyle = '#141a38';
       ctx.fillRect(target.x, target.y + target.h - 6, target.w, 6);
     } else {
+      // An up target is a plain physical target, not a lit letter: it is
+      // drawn neutral, so only the amber RAIN lanes read as earned progress.
       roundRect(ctx, target.x, target.y, target.w, target.h, 4);
-      ctx.fillStyle = COLORS.magenta;
-      ctx.shadowColor = COLORS.magenta;
-      ctx.shadowBlur = 10;
+      ctx.fillStyle = '#232c5c';
       ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = '#ffd7f5';
+      ctx.strokeStyle = COLORS.dim;
       ctx.lineWidth = 1.5;
       ctx.stroke();
-      ctx.fillStyle = '#fff';
+      ctx.fillStyle = COLORS.white;
       ctx.font = '700 15px Arial, sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
