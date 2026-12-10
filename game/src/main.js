@@ -1,12 +1,13 @@
 // Monsoon — boot, the fixed-step loop, and the ball's life: plunger, live
 // play, drain or save, next ball, game over. The table reports scoring
 // events; this file answers them with the game state and the sounds.
-import { GAME, PHYS, SCORE, VIEW } from './config.js';
+import { GAME, PHYS, SCORE, STORM, VIEW } from './config.js';
 import { createRng } from './rng.js';
 import { buildTable, collideTable, resetTableForBall, updateTable } from './table.js';
 import { collideFlipper, createFlipper, updateFlipper } from './flippers.js';
 import {
   addScore,
+  addStorm,
   createState,
   currentMultiplier,
   endBall,
@@ -163,6 +164,9 @@ function answerEvent(event) {
       audio.lane();
       if (isSkillShot) {
         addScore(state, SCORE.skillShot, event.x, event.y);
+        // A perfect plunge also feeds the storm: the skill shot is the
+        // most deliberate shot in the game, so it earns storm as well.
+        addStorm(state, STORM.skillShot);
         state.banners.push({ text: 'SKILL SHOT +25,000', life: 2.5 });
         audio.skillShot();
       }
