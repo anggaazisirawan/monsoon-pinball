@@ -99,18 +99,22 @@ export function onRamp(state, ramp) {
 
 export function onOrbit(state, x, y) {
   addScore(state, SCORE.orbit, x, y);
+  addStorm(state, STORM.orbit);
 }
 
 export function onSpinner(state, x, y) {
   addScore(state, SCORE.spinner, x, y);
+  addStorm(state, STORM.spinner);
 }
 
 export function onBumper(state, bumper, lit) {
   addScore(state, lit ? SCORE.bumperLit : SCORE.bumper, bumper.x, bumper.y);
+  addStorm(state, STORM.bumper);
 }
 
 export function onSling(state, x, y) {
   addScore(state, SCORE.sling, x, y);
+  addStorm(state, STORM.sling);
 }
 
 /** Set up a ball: the skill shot is armed, the save is on. */
@@ -144,6 +148,9 @@ export function endBall(state, table) {
   state.bonus = state.storm * 100 + targetsDown * 250 + lanesLit * 250;
   state.score += state.bonus;
   state.ballsLeft -= 1;
+  // The mode ends with the ball: the meter drains so the next ball must
+  // build the storm again instead of re-triggering on its first hit.
+  if (state.monsoon) state.storm = 0;
   state.monsoon = false;
   state.monsoonTimer = 0;
   if (state.ballsLeft <= 0) {
@@ -162,6 +169,9 @@ export function updateState(state, dt) {
     if (state.monsoonTimer <= 0) {
       state.monsoon = false;
       state.monsoonTimer = 0;
+      // The meter drains when the mode ends: the next Monsoon has to be
+      // earned again, or it would re-trigger on the very next hit.
+      state.storm = 0;
       addBanner(state, 'THE STORM PASSES');
     }
   }
