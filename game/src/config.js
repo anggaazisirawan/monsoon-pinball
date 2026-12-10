@@ -37,7 +37,12 @@ export const SCORE = {
 export const STORM = {
   lane: 20,
   target: 20,
-  ramp: 10,
+  ramp: 15,
+  bumper: 6,
+  sling: 1,
+  orbit: 10,
+  spinner: 4,
+  skillShot: 10,
   full: 100,
   monsoonSeconds: 30,
   ballSaveSeconds: 6,
